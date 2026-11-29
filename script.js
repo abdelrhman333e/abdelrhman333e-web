@@ -128,6 +128,40 @@
     });
   }
 
+  document.querySelectorAll('.project-filter').forEach(filter => {
+    filter.addEventListener('click', () => {
+      document.querySelectorAll('.project-filter').forEach(button => {
+        const active = button === filter;
+        button.classList.toggle('active', active);
+        button.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+
+      const category = filter.dataset.filter;
+      document.querySelectorAll('.project-card').forEach(card => {
+        const categories = card.dataset.category?.split(' ') || [];
+        card.hidden = category !== 'all' && !categories.includes(category);
+      });
+    });
+  });
+
+  document.querySelectorAll('.project-more').forEach(button => {
+    button.addEventListener('click', () => {
+      const card = button.closest('.project-card');
+      const details = $('.project-details', card);
+      if (!details) return;
+
+      const willOpen = details.hidden;
+      details.hidden = !willOpen;
+      button.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+      $$('.lang-ar', button).forEach(label => {
+        label.textContent = willOpen ? 'عرض أقل' : 'عرض المزيد';
+      });
+      $$('.lang-en', button).forEach(label => {
+        label.textContent = willOpen ? 'Show Less' : 'Show More';
+      });
+    });
+  });
+
   syncLabels();
   onScroll();
   startRoles();
