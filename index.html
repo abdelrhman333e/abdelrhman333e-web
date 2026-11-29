@@ -175,7 +175,7 @@
             <article class="bento-card card-stats reveal">
                 <div class="stats-row">
                     <div class="stat-box">
-                        <span class="stat-num" dir="ltr">+3</span>
+                        <span class="stat-num" dir="ltr">+5</span>
                         <span class="stat-lbl"><span class="lang-ar">مشاريع برمجية</span><span class="lang-en">Software Projects</span></span>
                     </div>
                     <div class="stat-box">
@@ -237,9 +237,24 @@
                 <p class="section-sub"><span class="lang-ar">تطبيقات ومواقع قمت بتصميمها وبرمجتها</span><span class="lang-en">Apps and websites designed and engineered by me</span></p>
             </div>
 
+            <div class="project-filters reveal" role="tablist" aria-label="تصنيف المشاريع">
+                <button class="project-filter active" type="button" role="tab" aria-selected="true" data-filter="all">
+                    <span class="lang-ar">الكل</span><span class="lang-en">All</span>
+                </button>
+                <button class="project-filter" type="button" role="tab" aria-selected="false" data-filter="desktop">
+                    <span class="lang-ar">تطبيقات الديسكتوب</span><span class="lang-en">Desktop Apps</span>
+                </button>
+                <button class="project-filter" type="button" role="tab" aria-selected="false" data-filter="apk">
+                    <span class="lang-ar">تطبيقات الأندرويد</span><span class="lang-en">Android Apps</span>
+                </button>
+                <button class="project-filter" type="button" role="tab" aria-selected="false" data-filter="web">
+                    <span class="lang-ar">المواقع</span><span class="lang-en">Websites</span>
+                </button>
+            </div>
+
             <div class="bento-projects">
                 <!-- Project 1: Quiz App (Active - Featured 6 cols) -->
-                <article class="bento-card project-card reveal">
+                <article class="bento-card project-card reveal" data-category="apk web">
                     <div class="project-top">
                         <div class="project-icon">
                             <svg class="ic"><use href="#i-layers"/></svg>
@@ -259,6 +274,10 @@
                         <h3 class="lang-en">Interactive Quiz App</h3>
                         <p class="lang-ar">لعبة أسئلة تفاعلية تتيح لك إنشاء أسئلتك الخاصة ومشاركتها مع الأصدقاء مع عرض مباشر على الشاشة.</p>
                         <p class="lang-en">An interactive trivia game where you create custom questions and play with friends with live screen display.</p>
+                        <div class="project-details" hidden>
+                            <p class="lang-ar">يدعم إنشاء الاختبارات وتشغيلها مع الأصدقاء، ويوفر واجهة عرض مناسبة للشاشات والتابلت وتجربة تفاعلية للفعاليات والاختبارات الجماعية.</p>
+                            <p class="lang-en">Supports creating and running quizzes with friends, with an optimized display for screens and tablets for interactive group events and tests.</p>
+                        </div>
                     </div>
 
                     <div class="project-bottom">
@@ -268,16 +287,19 @@
                                 <span class="lang-ar">زيارة المشروع</span><span class="lang-en">Visit Project</span>
                                 <svg class="ic ic-dir"><use href="#i-arrow"/></svg>
                             </a>
-                            <a class="btn btn-ghost btn-sm" href="APP/Quiz.apk" download="Quiz.apk">
+                            <a class="btn btn-ghost btn-sm" href="APP/APK/Quiz.apk" download="Quiz.apk">
                                 <svg class="ic"><use href="#i-download"/></svg>
                                 <span class="lang-ar">تنزيل APK</span><span class="lang-en">Download APK</span>
                             </a>
+                            <button class="btn btn-ghost btn-sm project-more" type="button" aria-expanded="false">
+                                <span class="lang-ar">عرض المزيد</span><span class="lang-en">Show More</span>
+                            </button>
                         </div>
                     </div>
                 </article>
 
                 <!-- Project 2: Najmi Store (Active - 6 cols) -->
-                <article class="bento-card project-card reveal">
+                <article class="bento-card project-card reveal" data-category="web">
                     <div class="project-top">
                         <div class="project-icon">
                             <svg class="ic"><use href="#i-bag"/></svg>
@@ -297,6 +319,10 @@
                         <h3 class="lang-en">Najmi Store</h3>
                         <p class="lang-ar">متجر إلكتروني متكامل لعرض الملابس والإكسسوارات الرجالية بتصميم عصري متجاوب مع كافة الأجهزة.</p>
                         <p class="lang-en">A modern, responsive e-commerce storefront for men's clothing and accessories across all devices.</p>
+                        <div class="project-details" hidden>
+                            <p class="lang-ar">تجربة تسوق متجاوبة تعرض الفئات والمنتجات بواجهة عربية منظمة، مع تركيز واضح على سهولة تصفح المنتجات على الموبايل والديسكتوب.</p>
+                            <p class="lang-en">A responsive shopping experience presenting categories and products through a clear Arabic interface, focused on easy browsing across mobile and desktop.</p>
+                        </div>
                     </div>
 
                     <div class="project-bottom">
@@ -306,18 +332,98 @@
                                 <span class="lang-ar">زيارة المتجر</span><span class="lang-en">Visit Store</span>
                                 <svg class="ic ic-dir"><use href="#i-arrow"/></svg>
                             </a>
+                            <button class="btn btn-ghost btn-sm project-more" type="button" aria-expanded="false">
+                                <span class="lang-ar">عرض المزيد</span><span class="lang-en">Show More</span>
+                            </button>
                         </div>
                     </div>
                 </article>
 
-                <!-- Project 3: My Little Farm (Under Maintenance - Full Span 12 cols) -->
-                <article class="bento-card project-card span-full maintenance-card reveal">
+                <!-- Project 4: DevInstaller (Desktop) -->
+                <article class="bento-card project-card reveal" data-category="desktop">
+                    <div class="project-top">
+                        <div class="project-icon">
+                            <svg class="ic"><use href="#i-wrench"/></svg>
+                        </div>
+                        <div class="project-meta">
+                            <span class="project-num" dir="ltr">03</span>
+                            <span class="status-pill live">
+                                <span class="dot"></span>
+                                <span class="lang-ar">متاح الآن</span>
+                                <span class="lang-en">Live</span>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="project-body">
+                        <h3 class="lang-ar">DevInstaller</h3>
+                        <h3 class="lang-en">DevInstaller</h3>
+                        <p class="lang-ar">أداة ويندوز بتنزل وتظبّط لغات وأدوات البرمجة بضغطة زر.</p>
+                        <p class="lang-en">A Windows tool that downloads and configures programming languages and developer tools with one click.</p>
+                        <div class="project-details" hidden>
+                            <p class="lang-ar">يدعم أكثر من 28 لغة وأداة برمجية مثل Python وJava وNode.js وGo وRust وFlutter. يتيح اختيار اللغة والإصدار، والتعرف على الأدوات المثبتة مسبقًا، وإضافة المسارات إلى PATH، وفحص الإصدارات المثبتة، مع عرض حالة التثبيت والتقدم بشكل مباشر.</p>
+                            <p class="lang-en">Supports over 28 programming languages and tools, including Python, Java, Node.js, Go, Rust, and Flutter. It lets users choose a language and version, detect existing installations, update the system PATH, verify installed versions, and follow progress through a live log.</p>
+                        </div>
+                    </div>
+                    <div class="project-bottom">
+                        <div class="tags" dir="ltr"><span>Windows</span><span>Desktop</span><span>Installer</span></div>
+                        <div class="links">
+                            <a class="btn btn-primary btn-sm" href="APP/desktop/DevInstaller.exe" download="DevInstaller.exe">
+                                <svg class="ic"><use href="#i-download"/></svg>
+                                <span class="lang-ar">تنزيل للويندوز</span><span class="lang-en">Download for Windows</span>
+                            </a>
+                            <button class="btn btn-ghost btn-sm project-more" type="button" aria-expanded="false">
+                                <span class="lang-ar">عرض المزيد</span><span class="lang-en">Show More</span>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Project 5: Smart Download (Android) -->
+                <article class="bento-card project-card reveal" data-category="apk">
+                    <div class="project-top">
+                        <div class="project-icon">
+                            <svg class="ic"><use href="#i-download"/></svg>
+                        </div>
+                        <div class="project-meta">
+                            <span class="project-num" dir="ltr">04</span>
+                            <span class="status-pill live">
+                                <span class="dot"></span>
+                                <span class="lang-ar">متاح الآن</span>
+                                <span class="lang-en">Live</span>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="project-body">
+                        <h3 class="lang-ar">Smart Download</h3>
+                        <h3 class="lang-en">Smart Download</h3>
+                        <p class="lang-ar">تطبيق أندرويد لتنزيل الملفات وتنظيم عمليات التحميل بسهولة وواجهة واضحة.</p>
+                        <p class="lang-en">An Android app for downloading and organizing files through a clear, easy-to-use interface.</p>
+                        <div class="project-details" hidden>
+                            <p class="lang-ar">يسهل الوصول إلى الملفات وتنظيم عمليات التنزيل من مكان واحد، مع واجهة مباشرة وتجربة مناسبة للاستخدام اليومي على أجهزة الأندرويد.</p>
+                            <p class="lang-en">Centralizes file access and download management in a straightforward interface designed for everyday use on Android devices.</p>
+                        </div>
+                    </div>
+                    <div class="project-bottom">
+                        <div class="tags" dir="ltr"><span>Android</span><span>APK</span><span>Downloads</span></div>
+                        <div class="links">
+                            <a class="btn btn-primary btn-sm" href="APP/APK/smart-download.apk" download="smart-download.apk">
+                                <svg class="ic"><use href="#i-download"/></svg>
+                                <span class="lang-ar">تنزيل APK</span><span class="lang-en">Download APK</span>
+                            </a>
+                            <button class="btn btn-ghost btn-sm project-more" type="button" aria-expanded="false">
+                                <span class="lang-ar">عرض المزيد</span><span class="lang-en">Show More</span>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+                <!-- Project 3: My Little Farm (Under Maintenance) -->
+                <article class="bento-card project-card maintenance-card reveal" data-category="apk web">
                     <div class="project-top">
                         <div class="project-icon warn-icon">
                             <svg class="ic"><use href="#i-sprout"/></svg>
                         </div>
                         <div class="project-meta">
-                            <span class="project-num" dir="ltr">03</span>
+                            <span class="project-num" dir="ltr">06</span>
                             <span class="status-pill maint">
                                 <svg class="ic" style="width:0.95em;height:0.95em"><use href="#i-wrench"/></svg>
                                 <span class="lang-ar">تحت التصليح والتحديث</span>
@@ -331,6 +437,10 @@
                         <h3 class="lang-en">My Little Farm — Focus Timer</h3>
                         <p class="lang-ar">تطبيق إنتاجية يحوّل وقت التركيز إلى نموّ لأشجارك؛ يتم حالياً إعادة بناء الواجهة وتحسين الأداء لإطلاق نسخة جديدة قريباً.</p>
                         <p class="lang-en">A productivity app that turns focus time into tree growth. Currently undergoing UI refactoring and performance upgrades.</p>
+                        <div class="project-details" hidden>
+                            <p class="lang-ar">يربط المفهوم جلسات التركيز بنمو عناصر طبيعية وتحفيز الاستمرارية. يتم حاليًا تحسين البنية والأداء وإعادة بناء الواجهة قبل الإطلاق النهائي.</p>
+                            <p class="lang-en">The concept links focus sessions to virtual plant growth and encourages consistent progress. The interface and performance are being rebuilt before final release.</p>
+                        </div>
                     </div>
 
                     <div class="project-bottom">
@@ -341,6 +451,9 @@
                                 <span class="lang-ar">غير متاح مؤقتاً (قيد الصيانة)</span>
                                 <span class="lang-en">Temporarily Unavailable</span>
                             </span>
+                            <button class="btn btn-ghost btn-sm project-more" type="button" aria-expanded="false">
+                                <span class="lang-ar">عرض المزيد</span><span class="lang-en">Show More</span>
+                            </button>
                         </div>
                     </div>
                 </article>
