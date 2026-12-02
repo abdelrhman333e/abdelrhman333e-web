@@ -1089,5 +1089,8 @@ footer {
 .nf .bento-card{max-width:520px;text-align:center;padding:2.5rem 2rem}
 .nf-code{font-size:clamp(4rem,16vw,7rem);font-weight:700;line-height:1;background:linear-gradient(90deg,var(--primary),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
 .nf p{color:var(--muted);margin:1rem 0 1.6rem}
-.visits{color:var(--muted);font-size:.9rem}
-.visits strong{color:var(--cyan);font-family:"IBM Plex Mono",monospace}
+.stat-visits{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.9rem 1.3rem;background:linear-gradient(135deg,var(--spotlight),var(--surface-2));animation:visitsIn .5s ease both}
+.stat-visits .stat-num{font-size:1.7rem}
+.stat-visits .stat-lbl{display:inline-flex;align-items:center;gap:.55rem;font-size:.85rem}
+@keyframes visitsIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.stat-visits{animation:none}}

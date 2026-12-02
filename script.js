@@ -270,10 +270,10 @@
     btn.disabled = false;
   });
 
-  /* ---------- Public visitor counter (countapi.mileshilliard.com) ---------- */
+  /* ---------- Public visitor counter (shown inside the stats card) ---------- */
   (() => {
-    const holder = $('.footer-inner');
-    if (!holder) return;
+    const row = $('.stats-row');
+    if (!row) return;
     const KEY = 'abdelrhman333e-web-visits';
     const BASE = 'https://countapi.mileshilliard.com/api/v1/';
     let counted = false;
@@ -286,11 +286,19 @@
         const n = parseInt(d.value, 10);
         if (!Number.isFinite(n)) return;
         save('counted', '1');
-        const p = document.createElement('p');
-        p.className = 'visits';
-        p.innerHTML = '<span class="lang-ar">عدد الزيارات: </span><span class="lang-en">Visits: </span><strong dir="ltr"></strong>';
-        $('strong', p).textContent = n.toLocaleString('en-US');
-        holder.append(p);
+        const box = document.createElement('div');
+        box.className = 'stat-box stat-visits';
+        box.innerHTML = '<span class="stat-num" dir="ltr">0</span><span class="stat-lbl"><span class="pulse-dot"></span><span class="lang-ar">زيارة للموقع</span><span class="lang-en">Site visits</span></span>';
+        row.append(box);
+        const num = $('.stat-num', box);
+        if (reduced || n < 2) { num.textContent = n.toLocaleString('en-US'); return; }
+        const t0 = performance.now();
+        const tick = now => {
+          const p = Math.min(1, (now - t0) / 1200);
+          num.textContent = Math.round(n * (1 - Math.pow(1 - p, 3))).toLocaleString('en-US');
+          if (p < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
       })
       .catch(() => {})
       .finally(() => clearTimeout(timer));
