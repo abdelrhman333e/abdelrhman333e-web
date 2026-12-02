@@ -7,6 +7,36 @@
     <meta name="description" content="موقع المهندس عبدالرحمن، متخصص في تطوير تطبيقات الويب والجوال وحلول البرمجيات المبتكرة.">
     <meta name="author" content="عبدالرحمن">
     <meta name="theme-color" content="#040814">
+    <link rel="canonical" href="https://abdelrhman333e-web.vercel.app/">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://abdelrhman333e-web.vercel.app/">
+    <meta property="og:site_name" content="DEEBO">
+    <meta property="og:image" content="https://abdelrhman333e-web.vercel.app/assets/assets/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="DEEBO | Software Engineer">
+    <meta property="og:title" content="عبدالرحمن | مهندس برمجيات">
+    <meta property="og:description" content="موقع المهندس عبدالرحمن، متخصص في تطوير تطبيقات الويب والجوال وحلول البرمجيات المبتكرة.">
+    <meta property="og:locale" content="ar_EG">
+    <meta property="og:locale:alternate" content="en_US">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://abdelrhman333e-web.vercel.app/assets/assets/og-image.png">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "عبدالرحمن",
+      "alternateName": "Abdelrahman",
+      "jobTitle": "Software Engineer",
+      "email": "mailto:abdo267895@gmail.com",
+      "sameAs": [
+        "https://github.com/abdelrhman333e",
+        "https://www.linkedin.com/in/deeb0",
+        "https://x.com/bdalrhmn98028",
+        "https://www.youtube.com/@deebo33e"
+      ]
+    }
+    </script>
     <link rel="icon" href="assets/assets/svg/deebo_monogram.svg" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -50,6 +80,7 @@
             <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></symbol>
             <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></symbol>
             <symbol id="i-layers" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></symbol>
+            <symbol id="i-chat" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
             <symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></symbol>
             <symbol id="i-sprout" viewBox="0 0 24 24"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></symbol>
         </defs>
@@ -61,7 +92,7 @@
     <header class="bar">
         <div class="pill">
             <a class="logo" href="#" aria-label="Home">
-                
+                <img src="assets/assets/svg/deebo_monogram.svg" alt="" width="32" height="32">
                 <span class="logo-text">DEEBO</span>
             </a>
             <nav aria-label="Main">
@@ -111,7 +142,8 @@
                         <span class="lang-en">Work with me</span>
                         <svg class="ic ic-dir"><use href="#i-arrow"/></svg>
                     </a>
-                    <a class="btn btn-ghost" href="assets/assets/CV.pdf" download>
+                    <button class="btn btn-ghost" id="shareBtn" type="button"><svg class="ic"><use href="#i-arrow"/></svg><span class="lang-ar">مشاركة الموقع</span><span class="lang-en">Share</span></button>
+                    <a class="btn btn-ghost" id="cvBtn" href="assets/assets/CV.pdf" download>
                         <svg class="ic"><use href="#i-download"/></svg>
                         <span class="lang-ar">السيرة الذاتية</span>
                         <span class="lang-en">Download CV</span>
@@ -175,11 +207,11 @@
             <article class="bento-card card-stats reveal">
                 <div class="stats-row">
                     <div class="stat-box">
-                        <span class="stat-num" dir="ltr">+5</span>
+                        <span class="stat-num" dir="ltr" data-count="5" data-prefix="+">+5</span>
                         <span class="stat-lbl"><span class="lang-ar">مشاريع برمجية</span><span class="lang-en">Software Projects</span></span>
                     </div>
                     <div class="stat-box">
-                        <span class="stat-num" dir="ltr">4</span>
+                        <span class="stat-num" dir="ltr" data-count="4">4</span>
                         <span class="stat-lbl"><span class="lang-ar">لغات وتقنيات</span><span class="lang-en">Core Techs</span></span>
                     </div>
                 </div>
@@ -227,6 +259,18 @@
                     <p class="lang-ar">تصميمات Photoshop احترافية ومونتاج الفيديوهات التعليمية والترفيهية.</p>
                     <p class="lang-en">Professional Photoshop designs and video editing for educational and creative content.</p>
                 </article>
+            </div>
+        </section>
+
+        <!-- SECTION: SKILLS & JOURNEY -->
+        <section id="skills" class="section-block">
+            <div class="section-header reveal">
+                <h2 class="section-title"><span class="lang-ar">مهاراتي ورحلتي</span><span class="lang-en">Skills & Journey</span></h2>
+                <p class="section-sub"><span class="lang-ar">مستوى الخبرة التقريبي في كل مجال</span><span class="lang-en">Approximate proficiency in each area</span></p>
+            </div>
+            <div class="skills-grid">
+                <article class="bento-card reveal"><div class="skills-list"><div class="skill"><div class="skill-top"><span>HTML / CSS</span><span dir="ltr">90%</span></div><div class="skill-bar"><span class="skill-fill" style="--lv:90%"></span></div></div><div class="skill"><div class="skill-top"><span>JavaScript</span><span dir="ltr">80%</span></div><div class="skill-bar"><span class="skill-fill" style="--lv:80%"></span></div></div><div class="skill"><div class="skill-top"><span>C++</span><span dir="ltr">70%</span></div><div class="skill-bar"><span class="skill-fill" style="--lv:70%"></span></div></div><div class="skill"><div class="skill-top"><span><span class="lang-ar">تطبيقات أندرويد</span><span class="lang-en">Android Apps</span></span><span dir="ltr">70%</span></div><div class="skill-bar"><span class="skill-fill" style="--lv:70%"></span></div></div><div class="skill"><div class="skill-top"><span><span class="lang-ar">تصميم UI/UX</span><span class="lang-en">UI/UX Design</span></span><span dir="ltr">75%</span></div><div class="skill-bar"><span class="skill-fill" style="--lv:75%"></span></div></div><div class="skill"><div class="skill-top"><span>Photoshop</span><span dir="ltr">75%</span></div><div class="skill-bar"><span class="skill-fill" style="--lv:75%"></span></div></div></div></article>
+                <article class="bento-card reveal"><ol class="timeline"><li class="tl-item"><h4><span class="lang-ar">بدايتي مع الويب</span><span class="lang-en">Starting with the web</span></h4><p><span class="lang-ar">تعلّمت HTML وCSS وJavaScript وبنيت أول صفحات تفاعلية.</span><span class="lang-en">Learned HTML, CSS and JavaScript and built my first interactive pages.</span></p></li><li class="tl-item"><h4><span class="lang-ar">الخوارزميات وC++</span><span class="lang-en">Algorithms & C++</span></h4><p><span class="lang-ar">ركزت على حل المشكلات وأساسيات البرمجة بلغة C++.</span><span class="lang-en">Focused on problem solving and programming fundamentals in C++.</span></p></li><li class="tl-item"><h4><span class="lang-ar">تطبيقات وأدوات</span><span class="lang-en">Apps & tools</span></h4><p><span class="lang-ar">بنيت تطبيقات أندرويد وأداة DevInstaller لويندوز.</span><span class="lang-en">Built Android apps and the DevInstaller tool for Windows.</span></p></li><li class="tl-item"><h4><span class="lang-ar">مشاريع حقيقية</span><span class="lang-en">Real projects</span></h4><p><span class="lang-ar">متجر إلكتروني وتطبيقات منشورة، والتركيز على الأداء وتجربة المستخدم.</span><span class="lang-en">An online store and published apps, focused on performance and UX.</span></p></li></ol></article>
             </div>
         </section>
 
@@ -496,6 +540,25 @@
             </div>
         </section>
 
+        <!-- SECTION: REVIEWS -->
+        <section id="reviews" class="section-block">
+            <div class="section-header reveal">
+                <h2 class="section-title"><span class="lang-ar">آراء العملاء</span><span class="lang-en">Client Reviews</span></h2>
+                <p class="section-sub"><span class="lang-ar">ماذا قال من عملوا معي</span><span class="lang-en">What people who worked with me say</span></p>
+            </div>
+            <div class="reviews-grid">
+                <!-- انسخ هذا الكارت لكل رأي حقيقي واحذف كارت "كن أول" عند وجود آراء
+                <article class="bento-card review-card reveal">
+                    <p class="lang-ar">نص الرأي بالعربي</p><p class="lang-en">Review text in English</p>
+                    <div class="review-by"><strong>اسم العميل</strong><small>صفته / مشروعه</small></div>
+                </article> -->
+                <article class="bento-card review-card reveal">
+                    <p><span class="lang-ar">لسه مفيش آراء منشورة. اشتغلت معايا؟ ابعتلي رأيك وهيظهر هنا.</span><span class="lang-en">No reviews published yet. Worked with me? Send your feedback and it will appear here.</span></p>
+                    <a class="btn btn-ghost btn-sm" href="#contact"><span class="lang-ar">أرسل رأيك</span><span class="lang-en">Send feedback</span></a>
+                </article>
+            </div>
+        </section>
+
         <!-- SECTION 4: CONTACT BENTO -->
         <section id="contact" class="section-block">
             <article class="bento-card contact-card reveal">
@@ -514,11 +577,32 @@
                     </div>
                 </div>
 
+                <form class="contact-form" id="contactForm" novalidate>
+                    <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_ACCESS_KEY">
+                    <input type="hidden" name="subject" value="رسالة جديدة من الموقع">
+                    <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off">
+                    <div class="form-row">
+                        <label><span class="lang-ar">الاسم</span><span class="lang-en">Name</span><input name="name" required maxlength="80" autocomplete="name"></label>
+                        <label><span class="lang-ar">البريد الإلكتروني</span><span class="lang-en">Email</span><input name="email" type="email" required maxlength="120" dir="ltr" autocomplete="email"></label>
+                    </div>
+                    <label><span class="lang-ar">رسالتك</span><span class="lang-en">Message</span><textarea name="message" rows="4" required maxlength="2000"></textarea></label>
+                    <div class="form-foot">
+                        <button class="btn btn-primary btn-sm" type="submit"><span class="lang-ar">إرسال الرسالة</span><span class="lang-en">Send message</span></button>
+                        <span class="form-status" id="formStatus" role="status" aria-live="polite"></span>
+                    </div>
+                </form>
+
                 <div class="contact-footer">
-                    <a class="phone-chip" href="tel:+201157944694">
-                        <svg class="ic"><use href="#i-phone"/></svg>
-                        <span dir="ltr">+20 115 794 4694</span>
-                    </a>
+                    <div class="contact-chips">
+                        <a class="phone-chip" href="tel:+201157944694">
+                            <svg class="ic"><use href="#i-phone"/></svg>
+                            <span dir="ltr">+20 115 794 4694</span>
+                        </a>
+                        <a class="phone-chip wa-chip" id="waLink" href="https://wa.me/201157944694" target="_blank" rel="noopener noreferrer">
+                            <svg class="ic"><use href="#i-chat"/></svg>
+                            <span class="lang-ar">راسلني على واتساب</span><span class="lang-en">Message on WhatsApp</span>
+                        </a>
+                    </div>
                     <div class="social-strip">
                         <a href="https://www.linkedin.com/in/deeb0" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg class="ic"><use href="#i-linkedin"/></svg></a>
                         <a href="https://github.com/abdelrhman333e" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg class="ic"><use href="#i-github"/></svg></a>
@@ -541,6 +625,8 @@
         <svg class="ic"><use href="#i-arrow"/></svg>
     </button>
 
+    <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
+    <script defer src="/_vercel/insights/script.js"></script>
     <script src="script.js" defer></script>
 </body>
 </html>

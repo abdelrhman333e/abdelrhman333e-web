@@ -5,6 +5,10 @@
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const save = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
+  const withTransition = fn => {
+    if (!reduced && document.startViewTransition) document.startViewTransition(fn);
+    else fn();
+  };
 
   /* ---------- Language & Theme ---------- */
   const langToggle = $('#langToggle');
@@ -19,24 +23,34 @@
       ? (light ? 'Switch to dark mode' : 'Switch to light mode')
       : (light ? 'التبديل إلى الوضع الداكن' : 'التبديل إلى الوضع الفاتح'));
     $('#toTop').setAttribute('aria-label', en ? 'Back to top' : 'العودة للأعلى');
+    const wa = $('#waLink');
+    if (wa) {
+      const msg = en ? 'Hello Abdelrahman, I saw your website and I would like to talk about a project.'
+                     : 'مرحباً عبدالرحمن، شفت موقعك وعايز أتكلم معاك بخصوص مشروع.';
+      wa.href = 'https://wa.me/201157944694?text=' + encodeURIComponent(msg);
+    }
     const meta = $('meta[name="theme-color"]');
     if (meta) meta.content = light ? '#eef4fc' : '#040814';
   };
 
   langToggle.addEventListener('click', () => {
     const en = !root.classList.contains('english');
-    root.classList.toggle('english', en);
-    root.lang = en ? 'en' : 'ar';
-    root.dir = en ? 'ltr' : 'rtl';
-    save('lang', en ? 'en' : 'ar');
-    syncLabels();
-    startRoles();
+    withTransition(() => {
+      root.classList.toggle('english', en);
+      root.lang = en ? 'en' : 'ar';
+      root.dir = en ? 'ltr' : 'rtl';
+      save('lang', en ? 'en' : 'ar');
+      syncLabels();
+      startRoles();
+    });
   });
 
   themeToggle.addEventListener('click', () => {
-    const light = root.classList.toggle('light');
-    save('theme', light ? 'light' : 'dark');
-    syncLabels();
+    withTransition(() => {
+      const light = root.classList.toggle('light');
+      save('theme', light ? 'light' : 'dark');
+      syncLabels();
+    });
   });
 
   /* ---------- Interactive Bento Spotlight Glow ---------- */
@@ -160,6 +174,100 @@
         label.textContent = willOpen ? 'Show Less' : 'Show More';
       });
     });
+  });
+
+  /* ---------- Animated Counters ---------- */
+  const counters = $$('.stat-num[data-count]');
+  const runCounter = el => {
+    const target = +el.dataset.count;
+    const prefix = el.dataset.prefix || '';
+    if (reduced || !target) return;
+    const dur = 1100;
+    const t0 = performance.now();
+    const tick = now => {
+      const p = Math.min(1, (now - t0) / dur);
+      const eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = prefix + Math.round(target * eased);
+      if (p < 1) requestAnimationFrame(tick);
+    };
+    el.textContent = prefix + '0';
+    requestAnimationFrame(tick);
+  };
+  if ('IntersectionObserver' in window && !reduced) {
+    const cObs = new IntersectionObserver((entries, o) => {
+      entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        runCounter(e.target);
+        o.unobserve(e.target);
+      });
+    }, { threshold: 0.6 });
+    counters.forEach(el => cObs.observe(el));
+  }
+
+  /* ---------- CV button: show only when the file exists ---------- */
+  const cvBtn = $('#cvBtn');
+  if (cvBtn && location.protocol.startsWith('http')) {
+    fetch(cvBtn.getAttribute('href'), { method: 'HEAD' })
+      .then(r => {
+        const type = r.headers.get('content-type') || '';
+        if (!r.ok || !/pdf|octet-stream/i.test(type)) cvBtn.hidden = true;
+      })
+      .catch(() => {});
+  }
+
+  /* ---------- Share ---------- */
+  const shareBtn = $('#shareBtn');
+  if (shareBtn) shareBtn.addEventListener('click', async () => {
+    const en = root.classList.contains('english');
+    const data = { title: document.title, url: location.origin + '/' };
+    const label = $(en ? '.lang-en' : '.lang-ar', shareBtn);
+    const old = label.textContent;
+    try {
+      if (navigator.share) await navigator.share(data);
+      else { await navigator.clipboard.writeText(data.url); label.textContent = en ? 'Link copied!' : 'تم نسخ الرابط!'; setTimeout(() => { label.textContent = old; }, 1800); }
+    } catch (e) {}
+  });
+
+  /* ---------- Downloads: tracking + SHA256 ---------- */
+  // ضع هاش كل ملف هنا (PowerShell: Get-FileHash .\file -Algorithm SHA256). الفارغ لا يظهر.
+  const SHA = { 'Quiz.apk': '', 'smart-download.apk': '', 'DevInstaller.exe': '' };
+  $$('a[download]').forEach(a => {
+    const file = (a.getAttribute('href') || '').split('/').pop();
+    a.addEventListener('click', () => { try { window.va && window.va('event', { name: 'download', data: { file } }); } catch (e) {} });
+    const hash = SHA[file];
+    const tags = a.closest('.project-card')?.querySelector('.tags');
+    if (!hash || !tags) return;
+    const box = document.createElement('div');
+    box.className = 'sha'; box.dir = 'ltr';
+    box.innerHTML = '<span>SHA256</span>';
+    const c = document.createElement('code');
+    c.textContent = hash; c.title = 'Click to copy';
+    c.addEventListener('click', () => navigator.clipboard?.writeText(hash).catch(() => {}));
+    box.append(c); tags.after(box);
+  });
+
+  /* ---------- Contact form (Web3Forms, fallback to mailto) ---------- */
+  const form = $('#contactForm');
+  if (form) form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const en = root.classList.contains('english');
+    const st = $('#formStatus'); const btn = $('button[type=submit]', form);
+    const say = (ar, enT, cls) => { st.textContent = en ? enT : ar; st.className = 'form-status ' + (cls || ''); };
+    if (!form.checkValidity()) { form.reportValidity(); return; }
+    const fd = new FormData(form);
+    if (fd.get('access_key') === 'YOUR_WEB3FORMS_ACCESS_KEY') {
+      const body = encodeURIComponent(fd.get('message') + '\n\n' + fd.get('name') + ' <' + fd.get('email') + '>');
+      location.href = 'mailto:abdo267895@gmail.com?subject=' + encodeURIComponent(fd.get('subject')) + '&body=' + body;
+      return;
+    }
+    btn.disabled = true; say('جارٍ الإرسال...', 'Sending...');
+    try {
+      const r = await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { Accept: 'application/json' }, body: fd });
+      const j = await r.json();
+      if (!j.success) throw 0;
+      form.reset(); say('تم الإرسال، شكراً لك!', 'Sent, thank you!', 'ok');
+    } catch (err) { say('تعذّر الإرسال، جرّب البريد مباشرة.', 'Failed to send, please use email.', 'err'); }
+    btn.disabled = false;
   });
 
   syncLabels();
