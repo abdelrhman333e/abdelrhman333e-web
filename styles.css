@@ -1089,3 +1089,5 @@ footer {
 .nf .bento-card{max-width:520px;text-align:center;padding:2.5rem 2rem}
 .nf-code{font-size:clamp(4rem,16vw,7rem);font-weight:700;line-height:1;background:linear-gradient(90deg,var(--primary),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
 .nf p{color:var(--muted);margin:1rem 0 1.6rem}
+.visits{color:var(--muted);font-size:.9rem}
+.visits strong{color:var(--cyan);font-family:"IBM Plex Mono",monospace}

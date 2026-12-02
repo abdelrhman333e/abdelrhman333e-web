@@ -270,6 +270,32 @@
     btn.disabled = false;
   });
 
+  /* ---------- Public visitor counter (countapi.mileshilliard.com) ---------- */
+  (() => {
+    const holder = $('.footer-inner');
+    if (!holder) return;
+    const KEY = 'abdelrhman333e-web-visits';
+    const BASE = 'https://countapi.mileshilliard.com/api/v1/';
+    let counted = false;
+    try { counted = localStorage.getItem('counted') === '1'; } catch (e) {}
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 6000);
+    fetch(BASE + (counted ? 'get/' : 'hit/') + KEY, { signal: ctrl.signal })
+      .then(r => r.json())
+      .then(d => {
+        const n = parseInt(d.value, 10);
+        if (!Number.isFinite(n)) return;
+        save('counted', '1');
+        const p = document.createElement('p');
+        p.className = 'visits';
+        p.innerHTML = '<span class="lang-ar">عدد الزيارات: </span><span class="lang-en">Visits: </span><strong dir="ltr"></strong>';
+        $('strong', p).textContent = n.toLocaleString('en-US');
+        holder.append(p);
+      })
+      .catch(() => {})
+      .finally(() => clearTimeout(timer));
+  })();
+
   syncLabels();
   onScroll();
   startRoles();
