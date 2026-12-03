@@ -151,6 +151,18 @@ html.english .lang-ar {
   display: none;
 }
 
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 .wrap {
   max-width: var(--max);
   margin-inline: auto;
@@ -1066,12 +1078,27 @@ footer {
 }
 
 @media (max-width: 680px) {
+  .pill {
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+
   .logo-text {
     display: none;
   }
 
+  .pill > nav {
+    order: 3;
+    flex: 1 0 100%;
+  }
+
+  .nav {
+    justify-content: space-between;
+    gap: 0;
+  }
+
   .nav a {
-    padding: 0.45rem 0.65rem;
+    padding: 0.45rem 0.4rem;
     font-size: 0.8rem;
   }
 
