@@ -13,12 +13,25 @@
   /* ---------- Language & Theme ---------- */
   const langToggle = $('#langToggle');
   const themeToggle = $('#themeToggle');
+  const menuToggle = $('#menuToggle');
+  const headerPill = $('.pill');
+  const primaryNav = $('#primaryNav');
+
+  const closeMenu = (returnFocus = false) => {
+    headerPill.classList.remove('menu-open');
+    menuToggle.setAttribute('aria-expanded', 'false');
+    if (returnFocus) menuToggle.focus();
+  };
 
   const syncLabels = () => {
     const en = root.classList.contains('english');
     const light = root.classList.contains('light');
+    const menuOpen = menuToggle.getAttribute('aria-expanded') === 'true';
     langToggle.textContent = en ? 'العربية' : 'EN';
     langToggle.setAttribute('aria-label', en ? 'التبديل إلى العربية' : 'Switch to English');
+    menuToggle.setAttribute('aria-label', en
+      ? (menuOpen ? 'Close navigation menu' : 'Open navigation menu')
+      : (menuOpen ? 'إغلاق القائمة' : 'فتح القائمة'));
     themeToggle.setAttribute('aria-label', en
       ? (light ? 'Switch to dark mode' : 'Switch to light mode')
       : (light ? 'التبديل إلى الوضع الداكن' : 'التبديل إلى الوضع الفاتح'));
@@ -43,6 +56,23 @@
       syncLabels();
       startRoles();
     });
+  });
+
+  menuToggle.addEventListener('click', () => {
+    const menuOpen = menuToggle.getAttribute('aria-expanded') !== 'true';
+    headerPill.classList.toggle('menu-open', menuOpen);
+    menuToggle.setAttribute('aria-expanded', String(menuOpen));
+    syncLabels();
+  });
+
+  primaryNav.addEventListener('click', event => {
+    if (event.target.closest('a')) closeMenu();
+  });
+
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && menuToggle.getAttribute('aria-expanded') === 'true') {
+      closeMenu(true);
+    }
   });
 
   themeToggle.addEventListener('click', () => {

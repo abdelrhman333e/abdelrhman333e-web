@@ -335,6 +335,14 @@ html.light .t-sun { display: none; }
 .bento-card:hover {
   transform: translateY(-4px);
   border-color: var(--glass-border-hover);
+}
+
+.mobile-menu-toggle {
+  display: none;
+}
+
+.mobile-menu-toggle .menu-cross {
+  display: none;
   background: var(--glass-hover);
 }
 
@@ -1090,16 +1098,37 @@ footer {
   .pill > nav {
     order: 3;
     flex: 1 0 100%;
+    display: none;
+  }
+
+  .pill.menu-open > nav {
+    display: block;
+  }
+
+  .pill.menu-open .menu-lines {
+    display: none;
+  }
+
+  .pill.menu-open .menu-cross,
+  .mobile-menu-toggle {
+    display: grid;
   }
 
   .nav {
-    justify-content: space-between;
+    flex-direction: column;
+    align-items: stretch;
     gap: 0;
+    padding-top: 0.35rem;
+    border-top: 1px solid var(--glass-border);
   }
 
   .nav a {
-    padding: 0.45rem 0.4rem;
+    padding: 0.8rem 0.65rem;
     font-size: 0.8rem;
+  }
+
+  .nav li + li {
+    border-top: 1px solid var(--glass-border);
   }
 
   .stack-grid,
