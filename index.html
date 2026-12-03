@@ -9,6 +9,7 @@
     <meta name="author" content="عبدالرحمن ديبو">
     <meta name="theme-color" content="#040814">
     <link rel="canonical" href="https://abdelrhman333e-web.vercel.app/">
+    <link rel="preload" href="styles.css" as="style">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://abdelrhman333e-web.vercel.app/">
     <meta property="og:site_name" content="DEEBO">
@@ -55,9 +56,10 @@
     }
     </script>
     <link rel="icon" href="assets/assets/svg/deebo_monogram.svg" type="image/svg+xml">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Readex+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="preload" href="assets/fonts/readex-pro-arabic.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/readex-pro-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/ibm-plex-mono-500.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/ibm-plex-mono-600.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="styles.css">
     <script>
         (function () {
@@ -597,7 +599,7 @@
                 <form class="contact-form" id="contactForm" novalidate>
                     <input type="hidden" name="access_key" value="57b7e6bf-bb82-4b67-bbd7-b1c6d8f52290">
                     <input type="hidden" name="subject" value="رسالة جديدة من الموقع">
-                    <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off">
+                    <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
                     <div class="form-row">
                         <label><span class="lang-ar">الاسم</span><span class="lang-en">Name</span><input name="name" required maxlength="80" autocomplete="name"></label>
                         <label><span class="lang-ar">البريد الإلكتروني</span><span class="lang-en">Email</span><input name="email" type="email" required maxlength="120" dir="ltr" autocomplete="email"></label>
