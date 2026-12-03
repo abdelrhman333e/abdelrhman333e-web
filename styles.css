@@ -1069,7 +1069,7 @@ footer {
 .timeline::before{content:"";position:absolute;inset-block:.3rem;inset-inline-start:.35rem;width:2px;background:var(--glass-border)}
 .tl-item{position:relative}
 .tl-item::before{content:"";position:absolute;inset-inline-start:-1.6rem;top:.55rem;width:12px;height:12px;border-radius:50%;background:var(--cyan);box-shadow:0 0 0 4px var(--spotlight)}
-.tl-item h4{font-size:1rem;margin-bottom:.15rem}
+.tl-item h3{font-size:1rem;margin-bottom:.15rem}
 .tl-item p{color:var(--muted);font-size:.92rem}
 .reviews-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:var(--gap)}
 .review-card{display:grid;gap:1rem;align-content:start}
