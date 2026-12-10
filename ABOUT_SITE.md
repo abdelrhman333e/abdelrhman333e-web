@@ -1,6 +1,6 @@
 # Abdelrahman (DEEBO) — Portfolio Website
 
-> Live URL: https://abdelrhman333e-web.vercel.app/
+> Live URL: https://abdelrhman333e.github.io/abdelrhman333e-web/
 > Owner: Abdelrahman (عبدالرحمن), alias "DEEBO" — Software Engineer, Egypt
 > Contact: abdo267895@gmail.com · +20 115 794 4694 (WhatsApp available)
 > Links: GitHub `abdelrhman333e` · LinkedIn `deeb0` · X `bdalrhmn98028` · YouTube `@deebo33e`
