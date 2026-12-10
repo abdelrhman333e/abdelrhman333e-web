@@ -1,4 +1,3 @@
 User-agent: *
 Allow: /
-
-Sitemap: https://abdelrhman333e-web.vercel.app/sitemap.xml
+Sitemap: https://github.io
