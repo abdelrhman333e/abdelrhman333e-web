@@ -245,6 +245,35 @@
       .catch(() => {});
   }
 
+  if (location.protocol.startsWith('http')) {
+    $$('.download-check').forEach(async link => {
+      const status = document.getElementById(link.dataset.downloadStatus);
+      if (!status) {
+        console.error(`Missing download status message: ${link.href}`);
+        return;
+      }
+      const pending = $('[data-download-pending]', status);
+      const error = $('[data-download-error]', status);
+      if (!pending || !error) {
+        console.error(`Incomplete download status message: ${link.href}`);
+        return;
+      }
+      try {
+        const response = await fetch(link.href, { method: 'HEAD', cache: 'no-store' });
+        if (response.ok) {
+          link.hidden = false;
+          status.hidden = true;
+        } else if (response.status !== 404) {
+          throw new Error(`Unexpected status ${response.status}`);
+        }
+      } catch (e) {
+        console.error(`Unable to check download availability: ${link.href}`, e);
+        pending.hidden = true;
+        error.hidden = false;
+      }
+    });
+  }
+
   /* ---------- Share ---------- */
   const shareBtn = $('#shareBtn');
   if (shareBtn) shareBtn.addEventListener('click', async () => {

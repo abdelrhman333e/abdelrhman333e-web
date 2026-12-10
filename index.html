@@ -148,14 +148,16 @@
                     <span class="lang-en">Available for projects</span>
                 </div>
 
+                <h1 class="name">
+                    <span class="lang-ar">أنا <span class="text-gradient">عبدالرحمن ديبو</span></span>
+                    <span class="lang-en">I'm <span class="text-gradient">Abdelrahman Deebo</span></span>
+                </h1>
                 <div class="lang-ar">
-                    <h1 class="name">أنا <span class="text-gradient">عبدالرحمن ديبو</span></h1>
                     <h2 class="title" data-roles="مهندس برمجيات|مطوّر ويب وتطبيقات|مصمّم واجهات UI/UX"><span class="role">مهندس برمجيات</span></h2>
                     <p class="hero-sub">أحوّل الأفكار إلى واجهات وتطبيقات حديثة تجمع بين الأداء السريع والتجربة البصرية المتقنة.</p>
                 </div>
 
                 <div class="lang-en">
-                    <h1 class="name">I'm <span class="text-gradient">Abdelrahman Deebo</span></h1>
                     <h2 class="title" data-roles="Software Engineer|Web &amp; Mobile Developer|UI/UX Designer"><span class="role">Software Engineer</span></h2>
                     <p class="hero-sub">Turning ideas into modern interfaces and applications that blend fast performance with refined visual experience.</p>
                 </div>
@@ -474,14 +476,26 @@
                     <div class="project-bottom">
                         <div class="tags" dir="ltr"><span>Desktop</span><span>Android</span><span>Downloads</span></div>
                         <div class="links">
-                            <a class="btn btn-primary btn-sm" href="APP/desktop/SmartMediaDownloader.rar" download="SmartMediaDownloader.rar">
+                            <a class="btn btn-primary btn-sm download-check" href="APP/desktop/SmartMediaDownloader.rar" download="SmartMediaDownloader.rar" data-download-status="smart-download-desktop-status" hidden>
                                 <svg class="ic"><use href="#i-download"/></svg>
                                 <span class="lang-ar">تنزيل للكمبيوتر</span><span class="lang-en">Download for Desktop</span>
                             </a>
-                            <a class="btn btn-ghost btn-sm" href="APP/APK/smart-download.apk" download="smart-download.apk">
+                            <span class="btn btn-disabled btn-sm" id="smart-download-desktop-status" aria-live="polite">
+                                <span class="lang-ar" data-download-pending>سيتم توفيره قريبًا</span>
+                                <span class="lang-en" data-download-pending>Coming soon</span>
+                                <span class="lang-ar" data-download-error hidden>تعذر التحقق من توفر الملف</span>
+                                <span class="lang-en" data-download-error hidden>Could not check file availability</span>
+                            </span>
+                            <a class="btn btn-ghost btn-sm download-check" href="APP/APK/smart-download.apk" download="smart-download.apk" data-download-status="smart-download-apk-status" hidden>
                                 <svg class="ic"><use href="#i-download"/></svg>
                                 <span class="lang-ar">تنزيل APK<span class="sr-only"> لتطبيق Smart Download</span></span><span class="lang-en">Download APK<span class="sr-only"> for Smart Download</span></span>
                             </a>
+                            <span class="btn btn-disabled btn-sm" id="smart-download-apk-status" aria-live="polite">
+                                <span class="lang-ar" data-download-pending>سيتم توفيره قريبًا</span>
+                                <span class="lang-en" data-download-pending>Coming soon</span>
+                                <span class="lang-ar" data-download-error hidden>تعذر التحقق من توفر الملف</span>
+                                <span class="lang-en" data-download-error hidden>Could not check file availability</span>
+                            </span>
                             <button class="btn btn-ghost btn-sm project-more" type="button" aria-expanded="false">
                                 <span class="lang-ar">عرض المزيد</span><span class="lang-en">Show More</span>
                             </button>
@@ -517,10 +531,16 @@
                     <div class="project-bottom">
                         <div class="tags" dir="ltr"><span>Desktop</span><span>Android</span><span>File Converter</span></div>
                         <div class="links">
-                            <a class="btn btn-primary btn-sm" href="APP/desktop/OmniConvert.rar" download="OmniConvert.rar">
+                            <a class="btn btn-primary btn-sm download-check" href="APP/desktop/OmniConvert.rar" download="OmniConvert.rar" data-download-status="omniconvert-desktop-status" hidden>
                                 <svg class="ic"><use href="#i-download"/></svg>
                                 <span class="lang-ar">تنزيل للكمبيوتر</span><span class="lang-en">Download for Desktop</span>
                             </a>
+                            <span class="btn btn-disabled btn-sm" id="omniconvert-desktop-status" aria-live="polite">
+                                <span class="lang-ar" data-download-pending>سيتم توفيره قريبًا</span>
+                                <span class="lang-en" data-download-pending>Coming soon</span>
+                                <span class="lang-ar" data-download-error hidden>تعذر التحقق من توفر الملف</span>
+                                <span class="lang-en" data-download-error hidden>Could not check file availability</span>
+                            </span>
                             <a class="btn btn-ghost btn-sm" href="APP/APK/OmniConvert.apk" download="OmniConvert.apk">
                                 <svg class="ic"><use href="#i-download"/></svg>
                                 <span class="lang-ar">تنزيل APK<span class="sr-only"> لتطبيق OmniConvert</span></span><span class="lang-en">Download APK<span class="sr-only"> for OmniConvert</span></span>
